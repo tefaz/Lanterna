@@ -1,0 +1,8 @@
+# Local AI: page art (diffusers), offline translation (OPUS-MT) and the image-prompt writer (small LLM).
+# Install PyTorch for your GPU first (setup.sh does this), then:  pip install -r requirements-ai.txt
+diffusers>=0.30
+transformers>=4.56
+accelerate>=0.33
+safetensors
+sentencepiece
+sacremoses

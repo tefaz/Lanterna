@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Lanterna – TV</title>
+  <link rel="preload" href="/static/fonts/Literata.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/tv.css">
+</head>
+<body>
+  <div id="stage">
+    <div class="bg" id="bgA"></div>
+    <div class="bg" id="bgB"></div>
+    <div class="shade"></div>
+
+    <header id="hud">
+      <div id="hud-left"></div>
+      <div id="hud-right"><span id="art-chip" hidden></span><span id="hud-page"></span></div>
+    </header>
+
+    <main id="panel" hidden><div id="content"></div></main>
+
+    <div id="idle">
+      <div class="logo">Lanterna</div>
+      <p id="idle-text">Open the remote on your phone or computer to choose a book.</p>
+      <p class="idle-url" id="idle-url"></p>
+    </div>
+
+    <div id="progress"><div id="progress-fill"></div></div>
+    <div id="conn" hidden>Reconnecting…</div>
+  </div>
+  <script src="/static/tv.js"></script>
+</body>
+</html>

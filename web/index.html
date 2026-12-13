@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c12">
+  <title>Lanterna</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="btn-library" title="Library (L)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zM9 4h3v16H9zM14.2 4.6l2.9-.8 4 15.5-2.9.8z"/></svg>
+      <span>Library</span>
+    </button>
+    <div class="now">
+      <div class="now-title" id="now-title">Lanterna</div>
+      <div class="now-sub" id="now-sub">No book open</div>
+    </div>
+    <button class="icon-btn cast-btn" id="btn-cast" title="Cast to TV">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+      <span id="cast-label">Cast</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col">
+      <div class="preview" id="preview">
+        <iframe src="/tv?preview=1" title="TV preview" tabindex="-1"></iframe>
+        <div class="preview-hit" id="preview-hit" title="Swipe or use ← → keys"></div>
+      </div>
+
+      <button class="btn picture-btn" id="hide-text" title="Show only the picture (H)">🖼 Show only the picture</button>
+      <div class="navbar">
+        <button class="nav-btn" id="prev" title="Previous (←)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="where">
+          <input type="range" id="progress" min="0" max="1000" value="0" aria-label="Position in book">
+          <div class="where-text"><span id="where-page">–</span><span id="where-pct"></span></div>
+        </div>
+        <button class="nav-btn primary" id="next" title="Next (→ or space)">
+          <span>Next</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <div class="card">
+        <h3>Sentences per screen</h3>
+        <div class="seg" id="seg-n">
+          <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+          <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Show</h3>
+        <div class="chips">
+          <button class="chip" data-toggle="show_original" id="chip-orig">Original</button>
+          <button class="chip en" data-toggle="show_en" id="chip-en">English</button>
+          <button class="chip da" data-toggle="show_da" id="chip-da">Dansk</button>
+        </div>
+        <div class="row">
+          <div class="seg small" id="seg-layout">
+            <button data-layout="stacked">Blocks</button>
+            <button data-layout="interleaved">Line by line</button>
+          </div>
+          <div class="seg small" id="seg-size">
+            <button data-size="-1" title="Smaller text">A−</button>
+            <button data-size="1" title="Larger text">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chapter</h3>
+        <div class="row">
+          <button class="mini" data-nav="prev_chapter" title="Previous chapter">⏮</button>
+          <select id="chapter-select" aria-label="Chapter"></select>
+          <button class="mini" data-nav="next_chapter" title="Next chapter">⏭</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Page art <label class="switch"><input type="checkbox" id="images-enabled"><span></span></label></h3>
+        <div class="art">
+          <div class="art-thumb" id="art-thumb"></div>
+          <div class="art-info">
+            <div class="art-status" id="art-status">–</div>
+            <div class="art-prompt" id="art-prompt"></div>
+          </div>
+        </div>
+        <button class="btn" id="regen">New picture for this page</button>
+      </div>
+
+      <div class="card">
+        <h3>Translation</h3>
+        <select id="provider" aria-label="Translation provider">
+          <option value="google">Google Translate (online, best)</option>
+          <option value="marian">OPUS-MT (offline, on this PC)</option>
+          <option value="ollama">Ollama LLM (offline, slow)</option>
+          <option value="off">Off</option>
+        </select>
+        <div class="note warn" id="tr-error" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Library -->
+  <dialog id="library-dialog">
+    <div class="dlg-head">
+      <h2>Library</h2>
+      <label class="btn">Add EPUB<input type="file" id="upload" accept=".epub,application/epub+zip" multiple hidden></label>
+      <button class="icon-btn close" data-close>✕</button>
+    </div>
+    <p class="note" id="lib-note">Drop .epub files here, or put them in the <code>books/</code> folder or <code>~/epubs</code>.</p>
+    <div class="books" id="books"></div>
+  </dialog>
+
+  <!-- Cast -->
+  <dialog id="cast-dialog">
+    <div class="dlg-head">
+      <h2>Cast to TV</h2>
+      <button class="icon-btn close" data-close>✕</button>
+    </div>
+    <div class="cast-status" id="cast-status"></div>
+    <h3>Mode</h3>
+    <div class="seg" id="seg-mode">
+      <button data-mode="live">Live page <small>recommended</small></button>
+      <button data-mode="image">Slides <small>fallback</small></button>
+    </div>
+    <p class="note">Live page: the TV remote's left/right turns pages. Slides: plain pictures for any
+      Chromecast – use if Live page won't load; turn pages from here.</p>
+    <h3>Devices on your network</h3>
+    <div class="devices" id="devices"><p class="note">Searching…</p></div>
+    <h3>Other ways</h3>
+    <div class="other">
+      <button class="btn" id="present-btn" hidden>Cast with Chrome's built-in casting</button>
+      <p class="note">Any browser on a TV, tablet or second screen can show
+        <a id="tv-link" href="/tv" target="_blank" rel="noopener">the TV view</a>.
+        In Chrome you can also open the TV view and choose <b>⋮ → Cast…</b> to cast that tab.</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

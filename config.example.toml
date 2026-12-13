@@ -1,0 +1,54 @@
+# Copy to config.toml and change what you like. Everything here is optional (these are the defaults).
+# Settings you change in the web UI (sentences per screen, languages, layout, provider...) are
+# remembered separately in data/settings.json.
+
+[server]
+host = "0.0.0.0"          # listen on the whole LAN so phones and the Chromecast can reach it
+port = 8765
+public_url = ""           # e.g. "http://192.168.1.50:8765" if the Chromecast can't reach the auto-detected address
+data_dir = "data"         # parsed books, translations, generated art
+
+[library]
+dirs = ["books", ".", "~/epubs"]   # folders scanned for .epub files ("." = this folder, top level only)
+
+[reader]
+sentences_per_view = 3    # 1-6
+max_words_per_view = 120  # a screen holds fewer sentences when they are very long
+words_per_page = 260      # one "page" = one background picture
+show_original = true
+show_en = true
+show_da = true
+layout = "stacked"        # "stacked" (blocks) or "interleaved" (line by line)
+font_scale = 1.0
+
+[translation]
+provider = "google"       # google (online) | marian (offline OPUS-MT) | ollama (local LLM) | off
+fallback = "marian"       # tried when the main provider fails
+ollama_url = "http://127.0.0.1:11434"
+ollama_model = "gemma3:12b"
+device = "auto"           # for marian: auto | cuda | cpu
+
+[images]
+enabled = true
+provider = "diffusers"    # diffusers (built in) | a1111 (AUTOMATIC1111/Forge with --api) | off
+model = "auto"            # auto = stabilityai/sdxl-turbo on a GPU, stabilityai/sd-turbo on CPU
+steps = 4
+guidance = 0.0            # turbo models want 0; raise (e.g. 5) for normal SD models, then negative is used
+width = 1024
+height = 576
+device = "auto"
+style = "atmospheric fantasy book illustration, cinematic lighting, painterly, rich detail"
+negative = "text, letters, words, watermark, signature, logo, frame, border, blurry, deformed"
+a1111_url = "http://127.0.0.1:7860"
+prompt_writer = "auto"    # auto | ollama | local | heuristic  (how a page is condensed into a picture prompt)
+prompt_llm = "Qwen/Qwen2.5-1.5B-Instruct"   # used by "local"
+ollama_prompt_model = ""  # empty = translation.ollama_model
+prefetch_pages = 1        # paint this many pages ahead
+unload_after_min = 10     # free GPU memory after this many idle minutes (0 = never)
+
+[cast]
+mode = "live"             # live (the /tv page; TV-remote left/right turns pages) | image (plain slides, fallback)
+known_hosts = []          # Chromecast IPs, if they are not discovered automatically, e.g. ["192.168.1.40"]
+frame_width = 1920
+frame_height = 1080
+wait_for_translation_s = 6.0

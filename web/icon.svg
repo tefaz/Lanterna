@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2540"/><stop offset="1" stop-color="#0d0c12"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e0a94a"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- open book -->
+  <path d="M128 92c-22-14-50-18-76-14v104c26-4 54 0 76 14z" fill="#f7f1e3"/>
+  <path d="M128 92c22-14 50-18 76-14v104c-26-4-54 0-76 14z" fill="#e9e1cf"/>
+  <path d="M128 92v104" stroke="#bfae8a" stroke-width="3"/>
+  <g stroke="#e0a94a" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path d="M68 104h44M68 120h40M68 136h44"/>
+  </g>
+  <g stroke="#8ec5ff" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path d="M144 104h44M144 120h40M144 136h44"/>
+  </g>
+  <!-- cast waves -->
+  <g fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round">
+    <path d="M150 214a22 22 0 0 0-22-22"/>
+    <path d="M176 214a48 48 0 0 0-48-48" opacity=".75"/>
+  </g>
+  <circle cx="132" cy="210" r="7" fill="url(#gold)"/>
+  <!-- sparkle (AI art) -->
+  <path d="M196 40l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="url(#gold)"/>
+</svg>
