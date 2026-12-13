@@ -5,6 +5,8 @@ Danish translation** underneath. Each "page" of the book gets an **AI-painted ba
 your own GPU from the book title and the full text of that page. You can **cast it to a Chromecast /
 Google TV** and turn pages from your phone or computer.
 
+![Lanterna's remote control: a German passage from Mistborn with its Danish translation over an AI-painted page picture, with reading controls on the right](presentation_screenshot.png)
+
 ```
  ┌──────────────────────── TV ─────────────────────────┐
  │  Mistborn 01 · Prolog            Page 3 / 975 · 0%  │
