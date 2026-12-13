@@ -208,6 +208,9 @@
       body: JSON.stringify({ action: action })
     });
   }
+  function setHideText(v) {
+    fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hide_text: v }) });
+  }
   if (!isPreview) {
     window.addEventListener("keydown", function (e) {
       var k = e.key;
@@ -216,7 +219,13 @@
       } else if (k === "ArrowLeft" || k === "PageUp" || k === "MediaTrackPrevious") {
         e.preventDefault(); nav("prev");
       } else if (k === "h") {
-        if (last) fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hide_text: !last.settings.hide_text }) });
+        if (last) setHideText(!last.settings.hide_text);
+      } else if (k === "ArrowDown") {
+        // Remote down: push the text away, show only the picture
+        e.preventDefault(); if (last && !last.settings.hide_text) setHideText(true);
+      } else if (k === "ArrowUp") {
+        // Remote up: bring the text back
+        e.preventDefault(); if (last && last.settings.hide_text) setHideText(false);
       } else if (k === "f") {
         if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
       }
